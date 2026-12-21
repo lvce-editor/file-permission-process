@@ -4,7 +4,7 @@ import * as Prompt from '../src/parts/Prompt/Prompt.js'
 test('promptWithExec invokes sudo prompt and returns its output', async () => {
   const exec = jest.fn<Prompt.SudoPromptExec>((command, options, callback) => {
     expect(command).toBe('echo hello')
-    expect(options).toEqual({
+    expect(options).toStrictEqual({
       env: {
         TEST_VALUE: 'test',
       },
@@ -20,7 +20,7 @@ test('promptWithExec invokes sudo prompt and returns its output', async () => {
       },
       name: 'Test App',
     }),
-  ).resolves.toEqual({
+  ).resolves.toStrictEqual({
     stderr: 'warning',
     stdout: 'hello\n',
   })
@@ -30,13 +30,13 @@ test('promptWithExec invokes sudo prompt and returns its output', async () => {
 test('promptWithExec uses the default application name', async () => {
   const exec = jest.fn<Prompt.SudoPromptExec>((command, options, callback) => {
     expect(command).toBe('true')
-    expect(options).toEqual({
+    expect(options).toStrictEqual({
       name: 'Lvce Editor',
     })
     callback()
   })
 
-  await expect(Prompt.promptWithExec(exec, 'true')).resolves.toEqual({
+  await expect(Prompt.promptWithExec(exec, 'true')).resolves.toStrictEqual({
     stderr: '',
     stdout: '',
   })
